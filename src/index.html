@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Incredible VM</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+<body>
+    <h1>The Incredible VM</h1>
+    <p>Select a ZIP file containing The Incredible Machine resource archive (RESOURCE.MAP, etc.).</p>
+    <input type="file" id="fileInput" accept=".zip,.ZIP">
+    <hr>
+    <div id="uiContainer">
+        <div id="fileListContainer">
+            <h3>Archive Contents</h3>
+            <ul id="fileList"></ul>
+        </div>
+        <div id="mainDisplay">
+            <div id="infoText"></div>
+            <div id="gameContainer">
+                <div id="canvasContainer">
+                    <canvas id="canvas"></canvas>
+                </div>
+                <div id="subImageContainerOuter">
+                    <div id="subImageContainer"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script type="module" src="main.js"></script>
+    <canvas id="dragCanvas"></canvas>
+</body>
+</html>

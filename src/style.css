@@ -1,0 +1,103 @@
+body {
+    font-family: sans-serif;
+    background-color: #f0f0f0;
+}
+
+h1 {
+    color: #333;
+}
+
+input[type="file"] {
+    margin-bottom: 1em;
+}
+
+#uiContainer {
+    display: flex;
+    gap: 1em;
+}
+
+#mainDisplay {
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+}
+
+#subImageContainerOuter {
+    border: 1px solid #ccc;
+    background-color: #e8e8e8;
+    padding: 5px;
+    width: calc(80px + 5px * 2);
+    height: calc(480px - 5px * 2);
+    overflow-y: auto;
+}
+
+#subImageContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+#subImageContainer .partContainer {
+    border: 1px solid #999;
+    cursor: pointer;
+    padding: 5px;
+    text-align: center;
+}
+
+#subImageContainer .partContainer:hover {
+    border-color: #00f;
+}
+
+#infoText {
+    font-family: monospace;
+    font-size: 12px;
+    background-color: #eee;
+    border: 1px solid #ccc;
+    padding: 10px;
+    max-height: 150px;
+    overflow-y: auto;
+}
+
+#fileListContainer {
+    width: 300px;
+    height: 500px;
+    overflow-y: auto;
+    border: 1px solid #ccc;
+    background-color: #fff;
+    padding: 0.5em;
+}
+
+#fileList {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    font-family: monospace;
+}
+
+#fileList li {
+    padding: 0.25em 0.5em;
+    cursor: pointer;
+    border-radius: 3px;
+}
+
+#fileList li:hover {
+    background-color: #e0e0e0;
+}
+
+#canvasContainer {
+    position: relative;
+    border: 1px solid #ccc;
+    background-color: #01a2a2;
+    width: 640px;
+    height: 480px;
+}
+
+#gameContainer { 
+    display: flex;
+    gap: 10px;
+}
+
+#dragCanvas {
+    position: absolute;
+    left: -100%;
+}
