@@ -1,2 +1,2 @@
 The page: https://github.com/bondimachine/tim-forever
-ScummVM: https://github.com/bondimachine/scummvm-tim/tree/5f2699bd0883dea6b80886fc33afb839585d9575
+ScummVM: https://github.com/bondimachine/scummvm-tim/tree/86d9689c7453780cb4769311cf53bba1e739813b

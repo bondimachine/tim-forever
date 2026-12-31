@@ -12,7 +12,7 @@ const FILES = {
 		"3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
 	],
 	"SOURCE.txt": [
-		"fce577e2db7305295fb4ea4a5049ad3a320be72b501be16549b581eb2ea89d3a"
+		"85c8836e2bb125a7752df880ad5e678d6a35099b2403050338938c3241ac5f82"
 	],
 	"archives.js": [
 		"1818af94013fd9e54f39b9698d1abd8f3db1e0f3a0cb9060afccbeb63beae289"
@@ -179,7 +179,7 @@ const FILES = {
 		"ec690c7d8f2cc8ae1cbdee5590ab2cdc55f9b9a5a50cc1d94b089a984d25852b"
 	],
 	"scummvm.wasm.z": [
-		"7a7b1ac270afc6799151bdece2572965fd65d24e945221d17e9c2b948dcc97af"
+		"ee4299f12ed09c981b3c8ce04d10ab4afd075ec79352291c0ea43dea06d55d08"
 	]
 };
 
