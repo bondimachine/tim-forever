@@ -16,6 +16,9 @@ one takes over when the list is opened, not in the middle of a game.
 Saved games are those of ScummVM, also in IndexedDB. Its menu is on Ctrl+F5, or
 on the button that is there with a touchscreen. In Safari, the app on the home
 screen has its own storage: it does not see what was added or saved in the browser.
+`saves.js` takes the saves from one to the other, in a file that the list exports
+and imports. The puzzles that were reached go with them, which the engine has in
+the settings.
 
 The icon, `icons/icon.svg`, was drawn for this page. The other files in `icons`
 are made from it.

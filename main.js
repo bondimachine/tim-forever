@@ -5,6 +5,7 @@
  */
 
 import {findPicked, unpack} from './archives.js';
+import {changeKept, exportSaves, importSaves, withSettings} from './saves.js';
 
 const TEXTS = {
 	en: {
@@ -17,6 +18,10 @@ const TEXTS = {
 		looking: 'Looking for the game…', none: 'There is no game that can be played in there.',
 		packed: 'That ZIP is packed in a way that cannot be read here. Unpack it and choose the files.',
 		failed: 'That could not be read.', unsaved: 'There was no room to keep it, so it is only here until the page is closed.',
+		saves: 'Your saved games', export: 'Export', import: 'Import',
+		savesHint: 'Export makes one file with the saved games, your machines and the puzzles you reached, of all the games. Import it in another browser, or in the installed app. The games themselves are not in it.',
+		exported: 'Exported.', imported: 'Imported. They are there when you open the game.', noSaves: 'Nothing has been saved yet.', notSaves: 'That is not a file exported from here.',
+		replace: count => count === 1 ? 'One file that is already here is different. Replace it with the imported one?' : `${count} files that are already here are different. Replace them with the imported ones?`,
 		games: 'Games that work', works: 'The full versions and the demos of:', palm: 'for Palm OS, the full version in color, without sound',
 		remove: 'Remove', sure: 'Remove this copy from the browser?', loading: 'Loading…', broken: 'It stopped because of an error. Reload the page to try again.',
 		about: 'Not an official page. The Incredible Machine belongs to its owners. Played with ScummVM, under the GNU GPL:', source: 'source code'
@@ -31,6 +36,10 @@ const TEXTS = {
 		looking: 'Buscando el juego…', none: 'Ahí no hay ningún juego que se pueda jugar.',
 		packed: 'Ese ZIP está comprimido de una forma que no se puede leer acá. Descomprimilo y elegí los archivos.',
 		failed: 'No se pudo leer.', unsaved: 'No hubo lugar para guardarlo, así que solo está hasta que cierres la página.',
+		saves: 'Tus partidas', export: 'Exportar', import: 'Importar',
+		savesHint: 'Exportar crea un solo archivo con las partidas guardadas, tus máquinas y los acertijos a los que llegaste, de todos los juegos. Importalo en otro navegador o en la app instalada. No incluye los juegos.',
+		exported: 'Exportadas.', imported: 'Importadas. Las vas a encontrar al abrir el juego.', noSaves: 'Todavía no hay nada guardado.', notSaves: 'Ese no es un archivo exportado desde acá.',
+		replace: count => count === 1 ? 'Hay un archivo que ya está acá y es distinto. ¿Reemplazarlo por el importado?' : `Hay ${count} archivos que ya están acá y son distintos. ¿Reemplazarlos por los importados?`,
 		games: 'Juegos que funcionan', works: 'Las versiones completas y las demos de:', palm: 'para Palm OS, la versión completa en color, sin sonido',
 		remove: 'Quitar', sure: '¿Quitar esta copia del navegador?', loading: 'Cargando…', broken: 'Se detuvo por un error. Recargá la página para probar de nuevo.',
 		about: 'Página no oficial. The Incredible Machine es de sus dueños. Funciona con ScummVM, bajo la GNU GPL:', source: 'código fuente'
@@ -112,9 +121,9 @@ async function bring(list) {
 
 /* ---- The list ---- */
 
-function say(what, wrong = false) {
-	$('note').textContent = what;
-	$('note').classList.toggle('wrong', wrong);
+function say(what, wrong = false, where = 'note') {
+	$(where).textContent = what;
+	$(where).classList.toggle('wrong', wrong);
 }
 
 function megabytes(size) {
@@ -155,6 +164,60 @@ async function showCopies() {
 	});
 
 	$('copies').replaceChildren(...rows);
+}
+
+/* ---- The saved games ---- */
+
+async function takeSaves() {
+	const file = await exportSaves();
+
+	if (!file)
+		return say(t.noSaves, true, 'saved');
+
+	// On a phone this is the way to where files go, and an app has no downloads there.
+	if (hasTouch && navigator.canShare?.({files: [file]})) {
+		try {
+			await navigator.share({files: [file]});
+			return say(t.exported, false, 'saved');
+		} catch (error) {
+			if (error.name === 'AbortError')
+				return say('', false, 'saved');
+
+			console.warn(error);
+		}
+	}
+
+	const url = URL.createObjectURL(file);
+
+	Object.assign(document.createElement('a'), {href: url, download: file.name}).click();
+	setTimeout(() => URL.revokeObjectURL(url), 60000);
+	say(t.exported, false, 'saved');
+}
+
+async function bringSaves(file) {
+	const done = await importSaves(file, count => confirm(t.replace(count)));
+
+	if (done)
+		keepForGood();
+
+	say(done ? t.imported : done === null ? '' : t.notSaves, done === false, 'saved');
+}
+
+function offerSaves() {
+	const failed = error => {
+		console.error(error);
+		say(t.failed, true, 'saved');
+	};
+
+	$('export').onclick = () => takeSaves().catch(failed);
+	$('import').onchange = async event => {
+		const [file] = event.target.files;
+
+		if (file)
+			await bringSaves(file).catch(failed);
+
+		event.target.value = '';
+	};
 }
 
 /* ---- What is there without a connection ---- */
@@ -245,76 +308,6 @@ async function keepPage() {
 }
 
 /* ---- Playing ---- */
-
-/** Add what is not in the settings yet, and leave the rest the way the player has it. */
-function withSettings(ini, sections) {
-	for (const [name, values] of Object.entries(sections)) {
-		const lines = Object.entries(values).map(([key, value]) => `${key}=${value}`);
-		const at = ini.split(/\r?\n/).indexOf(`[${name}]`);
-
-		if (at < 0) {
-			ini += `\n[${name}]\n${lines.join('\n')}\n`;
-			continue;
-		}
-
-		const all = ini.split(/\r?\n/);
-		let end = all.findIndex((line, i) => i > at && line.startsWith('['));
-
-		if (end < 0)
-			end = all.length;
-
-		const known = new Set(all.slice(at + 1, end).map(line => line.split('=')[0]));
-
-		all.splice(at + 1, 0, ...lines.filter(line => !known.has(line.split('=')[0])));
-		ini = all.join('\n');
-	}
-
-	return ini;
-}
-
-const HOME = '/home/web_user';
-const SETTINGS = `${HOME}/scummvm.ini`;
-
-/** The settings that ScummVM has kept in this browser, changed before it reads them. False if there are none. */
-function changeKept(change) {
-	return new Promise((resolve, reject) => {
-		const opening = indexedDB.open(HOME);
-		let fresh = false;
-
-		// It is for ScummVM to make it.
-		opening.onupgradeneeded = () => {
-			fresh = true;
-			opening.transaction.abort();
-		};
-		opening.onerror = () => fresh ? resolve(false) : reject(opening.error);
-		opening.onsuccess = () => {
-			const db = opening.result;
-
-			if (!db.objectStoreNames.contains('FILE_DATA')) {
-				db.close();
-				return resolve(false);
-			}
-
-			const deal = db.transaction('FILE_DATA', 'readwrite');
-			const files = deal.objectStore('FILE_DATA');
-			const reading = files.get(SETTINGS);
-			let found = false;
-
-			reading.onsuccess = () => {
-				const file = reading.result;
-
-				if (!file || !file.contents)
-					return;
-
-				found = true;
-				file.contents = new TextEncoder().encode(change(new TextDecoder().decode(file.contents)));
-				files.put(file, SETTINGS);
-			};
-			deal.oncomplete = () => { db.close(); resolve(found); };
-			deal.onabort = () => { db.close(); reject(deal.error); };
-		};
-	});
-}
 
 /** What was made smaller for the way here, as it was. */
 async function unpacked(path) {
@@ -540,6 +533,8 @@ if (!asked || !await play(asked, demos)) {
 	$('home').hidden = false;
 	showCopies();
 	$('demos').replaceChildren(...demos.map(demo => button(demo.title, `${t.demo} · ${demo.year}`, demo.id)));
+
+	offerSaves();
 
 	for (const id of ['files', 'folder']) {
 		$(id).onchange = async event => {

@@ -28,8 +28,8 @@
 	.picks { display: flex; flex-wrap: wrap; gap: .6rem; }
 	.pick { position: relative; padding: .7rem 1.1rem; }
 	.pick input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
-	#note:empty { display: none; }
-	#note.wrong, #away { color: #ffb09c; }
+	#note:empty, #saved:empty { display: none; }
+	#note.wrong, #saved.wrong, #away { color: #ffb09c; }
 	#demos .game { margin-bottom: .6rem; }
 	.small { color: #b9c7de; font-size: .87rem; }
 	.small a { color: inherit; }
@@ -62,6 +62,13 @@
 	<p id="note" role="status"></p>
 	<p class="small" data-text="hint"></p>
 	<p class="small" id="saving"></p>
+	<h2 data-text="saves"></h2>
+	<div class="picks">
+		<button class="pick" id="export" data-text="export"></button>
+		<label class="pick"><span data-text="import"></span><input type="file" id="import" accept=".json,application/json"></label>
+	</div>
+	<p id="saved" role="status"></p>
+	<p class="small" data-text="savesHint"></p>
 	<h2 data-text="games"></h2>
 	<p class="works" data-text="works"></p>
 	<ul id="games"></ul>

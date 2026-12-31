@@ -111,7 +111,7 @@ def main():
 	for name in ('scummvm.js', 'scummvm.wasm'):
 		shutil.copy(args.build / name, args.site)
 
-	for name in ('index.html', 'main.js', 'archives.js', 'manifest.webmanifest'):
+	for name in ('index.html', 'main.js', 'archives.js', 'saves.js', 'manifest.webmanifest'):
 		shutil.copy(HERE / name, args.site)
 
 	(args.site / 'icons').mkdir(exist_ok=True)
