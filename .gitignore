@@ -1,0 +1,10 @@
+build/
+site/
+*.zip
+*.iso
+*.rar
+__pycache__/
+.DS_Store
+
+# The data of ScummVM that the page needs
+!public/data/*.zip

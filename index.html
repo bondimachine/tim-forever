@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Incredible Machine Forever</title>
+<link rel="icon" href="favicon.ico">
+<style>
+	* { box-sizing: border-box; }
+	[hidden] { display: none !important; }
+	html { background: #24324a; color: #f4efe2; font: 17px/1.45 "Trebuchet MS", Verdana, sans-serif; }
+	body { margin: 0; }
+	#home { max-width: 46rem; margin: 0 auto; padding: max(2rem, env(safe-area-inset-top)) 1.25rem 2rem; }
+	h1 { margin: 0 0 1.5rem; font-size: clamp(1.8rem, 6vw, 2.8rem); line-height: 1.1; color: #ffd35c; }
+	h2 { margin: 2rem 0 .75rem; font-size: 1.15rem; }
+	#demos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: .6rem; }
+	.game { display: flex; flex: 1; flex-direction: column; justify-content: center; min-height: 4rem; padding: .7rem 1rem; border: 2px solid #4d6288; border-radius: 6px; background: #30425f; color: inherit; text-decoration: none; }
+	.game span { color: #b9c7de; font-size: .87rem; }
+	.game:hover, .pick:hover, .remove:hover { border-color: #ffd35c; }
+	:focus-visible, .pick:focus-within { outline: 3px solid #ffd35c; outline-offset: 2px; }
+	.copy { display: flex; gap: .6rem; margin-bottom: .6rem; }
+	.remove, .pick { border: 2px solid #4d6288; border-radius: 6px; background: none; color: inherit; font: inherit; cursor: pointer; }
+	.remove { padding: 0 .9rem; font-size: .87rem; }
+	.picks { display: flex; flex-wrap: wrap; gap: .6rem; }
+	.pick { position: relative; padding: .7rem 1.1rem; }
+	.pick input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
+	#note:empty { display: none; }
+	#note.wrong { color: #ffb09c; }
+	.small { color: #b9c7de; font-size: .87rem; }
+	.small a { color: inherit; }
+	.works { margin: 0; }
+	#games { margin: .4rem 0 0; padding-left: 1.2rem; }
+	footer { margin-top: 3rem; }
+	#player { position: fixed; inset: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); background: #000; }
+	#canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; border: 0; outline: 0; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+	#status { position: absolute; inset: auto 0 45%; z-index: 1; text-align: center; pointer-events: none; }
+	body:has(#player:not([hidden])) { background: #000; overflow: hidden; overscroll-behavior: none; }
+</style>
+</head>
+<body>
+<main id="home" hidden>
+	<h1>The Incredible Machine Forever</h1>
+	<h2 data-text="demos"></h2>
+	<div id="demos"></div>
+	<h2 data-text="yours"></h2>
+	<div id="copies"></div>
+	<div class="picks">
+		<label class="pick"><span data-text="pick"></span><input type="file" id="files" multiple></label>
+		<label class="pick"><span data-text="folder"></span><input type="file" id="folder" webkitdirectory></label>
+	</div>
+	<p id="note" role="status"></p>
+	<p class="small" data-text="hint"></p>
+	<h2 data-text="games"></h2>
+	<p class="works" data-text="works"></p>
+	<ul id="games"></ul>
+	<footer class="small"><span data-text="about"></span> <a href="SOURCE.txt" data-text="source"></a></footer>
+</main>
+<div id="player" hidden>
+	<div id="status" role="status"></div>
+	<canvas id="canvas" tabindex="-1"></canvas>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
