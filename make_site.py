@@ -13,6 +13,7 @@ there are left out, and --only takes just some of them.
 
 import argparse
 import gzip
+import hashlib
 import io
 import json
 import re
@@ -60,6 +61,29 @@ def pack(site):
 	(site / 'packed.json').write_text(json.dumps(packed, indent='\t') + '\n')
 
 
+def list_files(site):
+	"""Tell sw.js what there is, for it to keep. The demos wait until they are played."""
+	files = {}
+
+	for file in sorted(site.rglob('*')):
+		path = file.relative_to(site)
+
+		if not file.is_file() or file.name.startswith('.') or path.as_posix() in ('sw.js', '404.html'):
+			continue
+
+		entry = [hashlib.sha256(file.read_bytes()).hexdigest()]
+
+		if path.parts[:2] == ('data', 'games') and len(path.parts) > 3 and file.name != 'index.json':
+			entry.append(path.parts[2])
+
+		files[path.as_posix()] = entry
+
+	worker = (HERE / 'sw.js').read_text()
+	empty = 'const FILES = {};'
+	assert worker.count(empty) == 1
+	(site / 'sw.js').write_text(worker.replace(empty, f'const FILES = {json.dumps(files, indent=chr(9))};'))
+
+
 def main():
 	parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 	parser.add_argument('source', type=Path)
@@ -87,10 +111,15 @@ def main():
 	for name in ('scummvm.js', 'scummvm.wasm'):
 		shutil.copy(args.build / name, args.site)
 
-	for name in ('index.html', 'main.js', 'archives.js'):
+	for name in ('index.html', 'main.js', 'archives.js', 'manifest.webmanifest'):
 		shutil.copy(HERE / name, args.site)
 
-	shutil.copy(args.source / 'icons/scummvm.ico', args.site / 'favicon.ico')
+	(args.site / 'icons').mkdir(exist_ok=True)
+
+	for icon in sorted((HERE / 'icons').glob('*.png')):
+		shutil.copy(icon, args.site / 'icons')
+
+	shutil.copy(HERE / 'icons/favicon.ico', args.site)
 	shutil.copy(args.source / 'COPYING', args.site / 'COPYING.txt')
 
 	for name in DATA:
@@ -132,6 +161,7 @@ def main():
 	(args.site / 'demos.json').write_text(json.dumps(listed, indent='\t') + '\n')
 	subprocess.run([sys.executable, args.source / 'dists/emscripten/build-make_http_index.py', data], check=True)
 	pack(args.site)
+	list_files(args.site)
 
 
 if __name__ == '__main__':

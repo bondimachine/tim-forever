@@ -5,7 +5,20 @@ A page to play The Incredible Machine on.
 [ScummVM](https://github.com/bondimachine/scummvm-tim) with only the engine for
 these games, a list of the demos, and a way for players to use their own copy of
 the full ones: a ZIP, an ISO, or the files. Those are read by the browser
-(`archives.js`), kept in its IndexedDB, and never sent anywhere.
+(`archives.js`), kept in its IndexedDB, and never sent anywhere. There may be
+several, added at any time.
+
+It can be installed as an app, and works without a connection: `sw.js` keeps the
+page, and each demo from the first time that it is played. `make_site.py` gives it
+the hash of every file, so that a new version only downloads what changed. That
+one takes over when the list is opened, not in the middle of a game.
+
+Saved games are those of ScummVM, also in IndexedDB. Its menu is on Ctrl+F5, or
+on the button that is there with a touchscreen. In Safari, the app on the home
+screen has its own storage: it does not see what was added or saved in the browser.
+
+The icon, `icons/icon.svg`, was drawn for this page. The other files in `icons`
+are made from it.
 
 Nothing of this is in ScummVM itself, which is taken as it is.
 
