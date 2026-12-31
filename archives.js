@@ -234,6 +234,10 @@ async function identify(files) {
 	if (has('timcolor.prc'))
 		return {gameid: 'evenmore', palm: true, mark: 'palm'};
 
+	// The rest of it, for Windows 3, is in files of another kind.
+	if (has('timwin.prs') && has('tim256.prs') && has('temim.exe'))
+		return {gameid: 'tim', more: true, windows: true, mark: 'windows'};
+
 	const map = files.get('resource.map');
 	const names = map && await listResources(map, files);
 

@@ -91,7 +91,7 @@ async function bring(list) {
 		let kept = true;
 
 		for (const game of games) {
-			const title = (game.more ? MORE : TITLES[game.gameid]) + (game.palm ? ' (Palm OS)' : game.demo ? ` (${t.demo})` : '');
+			const title = (game.more ? MORE : TITLES[game.gameid]) + (game.palm ? ' (Palm OS)' : game.windows ? ' (Windows)' : game.demo ? ` (${t.demo})` : '');
 			const copy = {id: `copy-${game.gameid}-${game.mark}`, gameid: game.gameid, title, files: await unpack(game)};
 
 			await store('readwrite', all => all.put(copy)).catch(error => {

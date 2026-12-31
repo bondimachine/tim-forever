@@ -12,10 +12,10 @@ const FILES = {
 		"3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
 	],
 	"SOURCE.txt": [
-		"7740c9a25a5597764aad3a12f827a1b1f81bb9df9f74ae6bcf718eba39ee1a11"
+		"fce577e2db7305295fb4ea4a5049ad3a320be72b501be16549b581eb2ea89d3a"
 	],
 	"archives.js": [
-		"24a4cb6984bcdab0139142873b860c25073b9f461e17762d6126d60dde810c1a"
+		"1818af94013fd9e54f39b9698d1abd8f3db1e0f3a0cb9060afccbeb63beae289"
 	],
 	"data/games/contraptions-demo/Contraptions Demo.tbv.z": [
 		"e6a6d891f063fc512c6bd9a9cb9111186a44acf6791a78df55232d4891d69c35",
@@ -167,7 +167,7 @@ const FILES = {
 		"339b805a8ad7d34944831ec34508983d9842ab039842ed8e134f3af4b02f9fb8"
 	],
 	"main.js": [
-		"049967ad60e0e332ec7954defa0c28688f3de27d45b928040031944cc9cf8dd1"
+		"9d498b0f332fd9dfa11e4b410cd081096198eb61af837e291ed9bab3c61c746d"
 	],
 	"manifest.webmanifest": [
 		"05a02c79f536b667d348a776943aee3211b41a9662ebd4daefeef3edaa320990"
@@ -176,10 +176,10 @@ const FILES = {
 		"30dec64d976aef83894030f971b90e35d323a7005f1b1fe277824378ed973f87"
 	],
 	"scummvm.js": [
-		"4dd5ab3f64c2af80b209cb5587acabd2b9723790ef8ad6b360d3222b8c2dfa7c"
+		"ec690c7d8f2cc8ae1cbdee5590ab2cdc55f9b9a5a50cc1d94b089a984d25852b"
 	],
 	"scummvm.wasm.z": [
-		"847194cacde11c4facc2d4563953b312e4884d376d58e454891b28de279bd0f8"
+		"7a7b1ac270afc6799151bdece2572965fd65d24e945221d17e9c2b948dcc97af"
 	]
 };
 
