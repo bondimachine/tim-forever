@@ -123,7 +123,7 @@ def main():
 	# What the program was made from, for who wants the source of it.
 	version = subprocess.run(['git', '-C', args.source, 'rev-parse', 'HEAD'], check=True, capture_output=True, text=True).stdout.strip()
 	(args.site / 'SOURCE.txt').write_text(
-		'The page: https://github.com/bondimachine/tivm\n'
+		'The page: https://github.com/bondimachine/tim-forever\n'
 		f'ScummVM: https://github.com/bondimachine/scummvm-tim/tree/{version}\n')
 
 	# Without one, Cloudflare Pages answers with the page itself for what is not there.
